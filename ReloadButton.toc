@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: Reload Button
+## Notes: Adds a Reload UI button to the Esc Game Menu.
+## Author: Frank
+## Version: 1.1
+ReloadButton.lua
