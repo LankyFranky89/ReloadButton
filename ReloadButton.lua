@@ -1,6 +1,20 @@
 -- Reload Button: adds "Reload UI" to the Esc Game Menu, Blizzard style.
 local LABEL = "Reload UI"
 
+
+-- Hide the on-screen "Screenshot taken" message; print a small chat line instead.
+do
+    local ev = "SCREENSHOT_SUCCEEDED"
+    pcall(UIParent.UnregisterEvent, UIParent, ev)
+    if ActionStatus then pcall(ActionStatus.UnregisterEvent, ActionStatus, ev) end
+    local f = CreateFrame("Frame")
+    f:RegisterEvent(ev)
+    f:SetScript("OnEvent", function()
+        if ActionStatus and ActionStatus:IsShown() then ActionStatus:Hide() end
+        DEFAULT_CHAT_FRAME:AddMessage("|cff999999Screenshot saved|r")
+    end)
+end
+
 -- Modern game menu (pooled buttons, InitButtons/AddButton)
 if GameMenuFrame and GameMenuFrame.InitButtons and GameMenuFrame.AddButton then
     hooksecurefunc(GameMenuFrame, "InitButtons", function(self)
